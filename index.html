@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOVÉN — Curated Timepieces. Timeless Style.</title>
+<meta name="description" content="JOVÉN is a curated wristwatch retailer offering carefully selected timepieces from trusted suppliers.">
+
+<!-- Google Fonts: Playfair Display (display) + DM Sans (body/utility) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="#home" class="navbar__logo">JOVÉN</a>
+
+    <nav class="navbar__links" id="navLinks">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#collection" class="nav-link">Collection</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="cart-toggle" id="cartToggle" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.5H8a2 2 0 0 1-2-1.7L4 3H1"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        <span class="cart-toggle__count" id="cartCount">0</span>
+      </button>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#collection" class="nav-link">Collection</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ 1. HOME / HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Curated Timepieces &nbsp;·&nbsp; Timeless Style</p>
+        <h1 class="hero__headline">Time Looks<br><em>Better.</em></h1>
+        <p class="hero__sub">Discover carefully selected wristwatches designed for people who believe the details matter.</p>
+        <div class="hero__actions">
+          <a href="#products" class="btn btn--primary">Shop Collection</a>
+          <a href="#about" class="btn btn--ghost">Our Story</a>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="dial-ring dial-ring--outer"></div>
+        <div class="dial-ring dial-ring--inner"></div>
+        <svg class="hero-watch" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- lugs / strap -->
+          <rect x="176" y="8" width="68" height="70" rx="10" class="watch-strap"/>
+          <rect x="176" y="342" width="68" height="70" rx="10" class="watch-strap"/>
+          <!-- crown -->
+          <rect x="392" y="196" width="20" height="28" rx="4" class="watch-crown"/>
+          <!-- case -->
+          <circle cx="210" cy="210" r="168" class="watch-case"/>
+          <circle cx="210" cy="210" r="150" class="watch-bezel"/>
+          <!-- face -->
+          <circle cx="210" cy="210" r="140" class="watch-face"/>
+          <!-- hour markers -->
+          <g class="watch-markers" id="watchMarkers"></g>
+          <!-- brand text on dial -->
+          <text x="210" y="140" text-anchor="middle" class="watch-brand-text">JOVÉN</text>
+          <text x="210" y="290" text-anchor="middle" class="watch-sub-text">SWISS MOVEMENT</text>
+          <!-- hands -->
+          <line x1="210" y1="210" x2="210" y2="130" class="watch-hand watch-hand--hour" id="hourHand"/>
+          <line x1="210" y1="210" x2="210" y2="95" class="watch-hand watch-hand--minute" id="minuteHand"/>
+          <line x1="210" y1="210" x2="210" y2="80" class="watch-hand watch-hand--second" id="secondHand"/>
+          <circle cx="210" cy="210" r="6" class="watch-pin"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero__scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- brand statement strip -->
+  <div class="statement-strip">
+    <div class="statement-strip__track">
+      <span>TIMELESS</span><span class="dot">/</span>
+      <span>CURATED</span><span class="dot">/</span>
+      <span>REFINED</span><span class="dot">/</span>
+      <span>JOVÉN</span><span class="dot">/</span>
+      <span>TIMELESS</span><span class="dot">/</span>
+      <span>CURATED</span><span class="dot">/</span>
+      <span>REFINED</span><span class="dot">/</span>
+      <span>JOVÉN</span><span class="dot">/</span>
+    </div>
+  </div>
+
+  <!-- ============ 2. FEATURED TIMEPIECES ============ -->
+  <section class="section" id="featured">
+    <div class="container">
+      <p class="eyebrow eyebrow--center">Handpicked for you</p>
+      <h2 class="section-title section-title--center">Featured Timepieces.</h2>
+
+      <div class="product-grid product-grid--featured" id="featuredGrid">
+        <!-- populated by script.js from PRODUCTS array (featured: true) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. COLLECTION ============ -->
+  <section class="section section--tinted" id="collection">
+    <div class="container">
+      <div class="collection-head">
+        <div>
+          <p class="eyebrow">Shop by category</p>
+          <h2 class="section-title">Find Your Timepiece.</h2>
+        </div>
+        <p class="collection-head__desc">JOVÉN offers different styles for different personalities and occasions — from quiet classics to statement pieces made to be noticed.</p>
+      </div>
+
+      <div class="collection-grid">
+        <article class="collection-card">
+          <div class="collection-card__num">01</div>
+          <h3>Classic</h3>
+          <p>Timeless designs for everyday wear.</p>
+          <button class="text-link js-scroll-to" data-target="#products">Explore <span>&rarr;</span></button>
+        </article>
+
+        <article class="collection-card collection-card--dark">
+          <div class="collection-card__num">02</div>
+          <h3>Luxury</h3>
+          <p>Refined pieces made to make an impression.</p>
+          <button class="text-link js-scroll-to" data-target="#products">Explore <span>&rarr;</span></button>
+        </article>
+
+        <article class="collection-card">
+          <div class="collection-card__num">03</div>
+          <h3>Everyday</h3>
+          <p>Versatile watches for your daily style.</p>
+          <button class="text-link js-scroll-to" data-target="#products">Explore <span>&rarr;</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. PRODUCTS (FULL CATALOG) ============ -->
+  <section class="section" id="products">
+    <div class="container">
+      <p class="eyebrow eyebrow--center">The full range</p>
+      <h2 class="section-title section-title--center">The Collection.</h2>
+      <p class="section-desc">Six pieces, one standard: quality worth wearing every day.</p>
+
+      <div class="product-grid" id="productsGrid">
+        <!-- populated by script.js from PRODUCTS array -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. ABOUT JOVÉN ============ -->
+  <section class="about" id="about">
+    <div class="about__bg-mark" aria-hidden="true">
+      <span class="about__big-j">J</span>
+      <svg class="about__dial" viewBox="0 0 400 400"><circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="170"/></svg>
+    </div>
+
+    <div class="container about__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Our story</p>
+        <h2 class="section-title section-title--light">It's More Than Time.</h2>
+        <p class="about__lead">JOVÉN is a curated wristwatch store created for people who appreciate style, confidence and attention to detail.</p>
+        <p class="about__body">We don't manufacture watches — we search for them. Every piece in the JOVÉN collection is carefully selected from trusted suppliers and brought together into one premium shopping experience, so you can spend less time searching and more time wearing something worth talking about.</p>
+      </div>
+
+      <div class="about__values">
+        <div class="value">
+          <span class="value__num">01</span>
+          <h3>Curated Selection</h3>
+          <p>We source and hand-pick timepieces worth adding to your collection.</p>
+        </div>
+        <div class="value">
+          <span class="value__num">02</span>
+          <h3>Style First</h3>
+          <p>Every piece is chosen for how it looks and feels on your wrist, not just the spec sheet.</p>
+        </div>
+        <div class="value">
+          <span class="value__num">03</span>
+          <h3>Customer Focused</h3>
+          <p>From browsing to checkout, we keep the experience simple, honest and personal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. WHY JOVÉN ============ -->
+  <section class="section" id="why">
+    <div class="container">
+      <p class="eyebrow eyebrow--center">Why shop with us</p>
+      <h2 class="section-title section-title--center">Made For Your Moment.</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="17"/><path d="M20 11v9l6 4"/></svg>
+          </div>
+          <h3>Curated Selection</h3>
+          <p>We focus on finding stylish timepieces worth adding to your collection.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14h24l-2 18a3 3 0 0 1-3 2.6H13a3 3 0 0 1-3-2.6L8 14z"/><path d="M14 14a6 6 0 0 1 12 0"/></svg>
+          </div>
+          <h3>Easy Ordering</h3>
+          <p>Find your watch, add it to your cart and order directly through WhatsApp.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 6l3.5 8.4L32 16l-6.4 5.8L27 30l-7-4.5L13 30l1.4-8.2L8 16l8.5-1.6z"/></svg>
+          </div>
+          <h3>Style Without Stress</h3>
+          <p>We make discovering your next watch simple, clean and enjoyable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. TESTIMONIALS ============ -->
+  <section class="section section--tinted" id="reviews">
+    <div class="container">
+      <p class="eyebrow eyebrow--center">Real customers</p>
+      <h2 class="section-title section-title--center">The JOVÉN Experience.</h2>
+
+      <div class="testimonial-grid" id="testimonialGrid">
+        <!-- Replace the objects in the TESTIMONIALS array in script.js with real reviews -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. CALL TO ACTION ============ -->
+  <section class="cta">
+    <div class="container cta__inner">
+      <h2 class="cta__headline">Wear Something Worth Remembering.</h2>
+      <a href="#collection" class="btn btn--gold">Shop JOVÉN</a>
+    </div>
+  </section>
+
+  <!-- ============ 11. CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container contact__grid">
+      <div class="contact__info">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Let's Talk Time.</h2>
+
+        <a class="contact-item" href="https://wa.me/2348103373785" target="_blank" rel="noopener">
+          <span class="contact-item__label">WhatsApp</span>
+          <span class="contact-item__value">Chat with us</span>
+        </a>
+        <a class="contact-item" href="https://www.instagram.com/john0nig?igsh=Z3dyYTB2cWZsbmgz&igsi=Z3dyYTB2cWZsbmgz&utm_source=qr" target="_blank" rel="noopener">
+          <span class="contact-item__label">Instagram</span>
+          <span class="contact-item__value">@jovenwatches</span>
+        </a>
+        <a class="contact-item" href="mailto:osungadejohn1@gmail.com">
+          <span class="contact-item__label">Email</span>
+          <span class="contact-item__value">osungadejohn1@gmail.com</span>
+        </a>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" name="name" placeholder="Your full name">
+          <span class="field__error" id="err-name"></span>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" placeholder="you@email.com">
+          <span class="field__error" id="err-email"></span>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="4" placeholder="Tell us what you're looking for..."></textarea>
+          <span class="field__error" id="err-message"></span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+        <p class="form-success" id="formSuccess">Thank you — your message has been sent. We'll get back to you shortly.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 12. NEWSLETTER ============ -->
+  <section class="newsletter">
+    <div class="container newsletter__inner">
+      <div>
+        <h2 class="section-title section-title--light">Stay in the loop.</h2>
+        <p>Get new arrivals, special offers and JOVÉN updates.</p>
+      </div>
+      <form class="newsletter__form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn--gold">Subscribe</button>
+      </form>
+      <p class="newsletter__success" id="newsletterSuccess">You're on the list — welcome to JOVÉN.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 13. FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__logo">JOVÉN</p>
+      <p>Curated timepieces. Timeless style.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Navigate</h4>
+      <a href="#home">Home</a>
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Follow</h4>
+      <a href="https://www.instagram.com/john0nig?igsh=Z3dyYTB2cWZsbmgz&igsi=Z3dyYTB2cWZsbmgz&utm_source=qr">Instagram</a>
+      <a href="https://www.tiktok.com/@john_0n_tt?_r=1&_t=ZS-98yDYjnZr3X" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://wa.me/2348103373785" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p>&copy; 2026 JOVÉN. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <h3>Your Cart</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="cart-drawer__body" id="cartBody">
+    <p class="cart-empty" id="cartEmpty">Your cart is empty. Start exploring the collection.</p>
+    <ul class="cart-items" id="cartItems"></ul>
+  </div>
+
+  <div class="cart-drawer__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₦0</span>
+    </div>
+    <button class="btn btn--whatsapp btn--block" id="whatsappOrder">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5C11.5 9 11.1 8 11 7.6c-.1-.3-.3-.3-.5-.3h-.4c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2 0-.2-.2-.2-.5-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
